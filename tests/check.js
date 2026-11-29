@@ -41,4 +41,20 @@ cases.forEach(function (c) {
   var detail = "";
   // 정렬 순서를 보는 줄(입력 칸에 «정렬»이 있고 모두 표시)은 표시되는 순서도 입력 순서와 같아야 한다.
   if (ok && /정렬/.test(c.input) && want.every(function (w) { return w === "표시"; })) {
-    var
+    var got = res.kept.map(function (k) { return k.join(","); });
+    var exp = c.inputs.map(function (l) { return l.split(",").map(function (s) { return s.trim(); }).join(","); });
+    if (JSON.stringify(got) !== JSON.stringify(exp)) { ok = false; detail = " · 표시 순서 기대 " + exp.join(" → ") + " · 실제 " + got.join(" → "); }
+  }
+  if (ok) passed++;
+  else failures.push(c.no + "번 줄 · 기대 " + want.join(", ") + " · 실제 " + res.status.join(", ") + detail);
+});
+
+var total = cases.length;
+if (process.argv.indexOf("--json") >= 0) {
+  console.log(JSON.stringify({ passed: passed, total: total }));
+} else {
+  console.log(total + "줄 중 통과 " + passed);
+  failures.forEach(function (f) { console.log("실패: " + f); });
+  if (total > 0 && passed === total) console.log("검사 " + passed + "/" + total + " 통과");
+}
+process.exit(total > 0 && passed === total ? 0 : 1);
