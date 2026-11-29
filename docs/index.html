@@ -47,5 +47,13 @@ fetch("data/routines.csv").then(function(r){ return r.text(); }).then(function(t
   document.getElementById("sum").textContent = "데이터를 불러오지 못했습니다(data/routines.csv 확인).";
 });
 </script>
+  <hr>
+<p id="status" class="note">마지막 갱신: 배포 전 (아직 Actions가 만든 기록이 없음)</p>
+<script>
+fetch("status.json?" + Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(s){
+  document.getElementById("status").textContent =
+    "마지막 갱신 " + s.updated + " · 검사 " + s.check.passed + "/" + s.check.total + " 통과 · 판 " + s.commit;
+}).catch(function(){});
+</script>
 </body>
 </html>
