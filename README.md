@@ -14,10 +14,11 @@
 
 ## ② 내 계정으로 가져가 켜는 법
 1. 이 저장소 오른쪽 위 **Fork**를 눌러 내 계정으로 복사합니다.
-2. 내 저장소의 **Settings → Pages → Source**를 **GitHub Actions**로 바꿉니다.
-3. **Actions 탭**을 열고, 워크플로가 꺼져 있다는 안내가 나오면 **「I understand my workflows, go ahead and enable them」** 버튼으로 켭니다. (fork한 저장소는 꺼진 채로 시작합니다. 예약 실행은 따로 켜야 돕니다.)
-4. Actions 탭 → 왼쪽 **check-deploy** → 오른쪽 위 **Run workflow**를 누르고 2~3분 기다립니다.
-5. Settings → Pages 위쪽의 내 주소가 열리고, 화면 맨 아래에 「마지막 갱신 … · 검사 10/10 통과 · 판 …」이 보이면 성공입니다.
+2. 내 저장소의 **Settings → Pages → Source** 드롭다운에서 **GitHub Actions**를 고릅니다. (고르면 바로 저장되고 Save 버튼은 없습니다.)
+3. **Actions 탭**을 열고, 워크플로가 꺼져 있다는 안내가 나오면 **「I understand my workflows, go ahead and enable them」** 버튼으로 켭니다. (fork한 저장소는 꺼진 채로 시작합니다.)
+4. Actions 탭 → 왼쪽 **check-deploy**를 엽니다. 화면 위에 「This scheduled workflow is disabled…」와 **Enable workflow** 버튼이 보이면 그 버튼을 누릅니다. (예약 워크플로는 fork에서 꺼져 있습니다. 이 안내가 없고 바로 Run workflow가 보이면 이 단계는 건너뜁니다.)
+5. 오른쪽 위 **Run workflow**를 누르면 작은 창이 열립니다. 그 안의 초록 **Run workflow**를 한 번 더 눌러야 실행됩니다. 2~3분 기다립니다.
+6. Settings → Pages 위쪽의 내 주소가 열리고, 화면 맨 아래에 「마지막 갱신 … · 검사 10/10 통과 · 판 …」이 보이면 성공입니다.
 
 ## ③ 무엇이 언제 자동으로 도는가
 | 무엇 | 언제 | 결과 |
@@ -43,4 +44,4 @@
 ## 자료와 한계
 - 위 ②의 켜는 순서는 코치 안내와 같은 조 저장소 README를 따라 썼고, 내가 직접 fork해서 끝까지 해 본 것은 아닙니다.
 - 「검사 10/10 통과」는 검사표 10줄에 대한 숫자입니다. 검사표 밖에서 틀린 것은 이 숫자로 알 수 없습니다.
-- 이후 관리: 소유자 본인 / 코치 지원 종료 2026-12-31
+- 이후 관리: 소유자 본인 / 코치 지원 종료 2026-12-31 
